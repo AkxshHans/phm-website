@@ -194,9 +194,6 @@ def home():
   </div>
   <div class="hero-earth" aria-hidden="true"><img src="{asset('earth.jpg')}" alt="" width="2896" height="942" fetchpriority="high"><div class="sun"></div></div>
 </section>
-<section class="hero-more" data-theme="dark" aria-label="How PHM helps">
-  <div class="wrap"><p>{t(HOME.get('statement'))}</p></div>
-</section>
 {marquee()}
 <section class="help approach" data-theme="dark" aria-labelledby="ap-t">
   <canvas class="stars" aria-hidden="true"></canvas>
@@ -240,14 +237,24 @@ def about():
     principles = ' <span aria-hidden="true">&bull;</span> '.join(t(p) for p in items(ABOUT.get('principles')))
     diff = f'\n      <p class="diff">{principles}</p>' if principles else ''
     pts = ''.join(f'<li>{t(p)}</li>' for p in items(why.get('points')))
+    ph = ABOUT.get('photo') or 'yasmin-kris-together.jpg'
+    ab_photo = ''
+    if ph:
+        pw, phh = img_size(ph, (1403, 1121))
+        ab_photo = f'''
+      <figure class="ph-photo"><img src="{asset(ph)}" alt="{e(ABOUT.get('photo_alt') or 'Yasmin Singh and Kris Wanner, Co-founders and Managing Partners of PHM Consulting')}" width="{pw}" height="{phh}" fetchpriority="high"></figure>'''
     return f'''
 <section class="phead about-head" style="background:var(--cream-hero)" aria-labelledby="ab-t">
   <div class="leak" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
-    <span class="label">{t(ABOUT.get('label'))}</span>
-    <h1 id="ab-t">{t(ABOUT.get('heading'))}</h1>
-    <div class="lede">
-      <p>{t(ABOUT.get('intro'))}</p>{paras}{diff}
+    <div class="ph-grid">
+      <div class="ph-text">
+        <span class="label">{t(ABOUT.get('label'))}</span>
+        <h1 id="ab-t">{t(ABOUT.get('heading'))}</h1>
+        <div class="lede">
+          <p>{t(ABOUT.get('intro'))}</p>{paras}{diff}
+        </div>
+      </div>{ab_photo}
     </div>
   </div>
 </section>
@@ -276,8 +283,6 @@ def services():
     rows = ''
     for i, s in enumerate(SERVICES):
         lab = f'<span class="tag small">{t(s["tag"])}</span>' if s.get('tag') else ''
-        note = f'<p class="note">{t(SCOPE)}</p>' if s.get('page') and SCOPE else ''
-        hint = SVC.get('hint_page') if s.get('page') else SVC.get('hint_enquiry')
         rows += f'''<article class="row svc-row g12 nomedia" id="{s["id"]}" aria-labelledby="{s["id"]}-t">
       <div class="meta">
         <span class="idx">{i+1:02d}</span>
@@ -285,9 +290,7 @@ def services():
         <h2 id="{s["id"]}-t">{t(s["name"])}</h2>
         <p class="desc">{t(s.get("description"))}</p>
         <p class="get"><span class="label">{t(s.get("outcomes_label"))}</span> {t(s.get("outcomes"))}</p>
-        {note}
         <div class="act">{svc_link(s)}</div>
-        <p class="btn-hint">{t(hint)}</p>
       </div>
     </article>'''
     return f'''
@@ -309,7 +312,8 @@ def canada():
     cta = blk(href('contact'), C.get('button'), 'gold', f' data-service="{e(CANADA_NAME)}"')
     intro = ''.join(f'\n      <p>{t(p)}</p>' for p in items(C.get('intro')))
     w, h = img_size(C.get('photo'), (1536, 1024))
-    photo = f'''<section class="light cm-photo" aria-label="{e(C.get('photo_alt'))}"><div class="wrap"><figure><img src="{asset(C.get('photo'))}" alt="{e(C.get('photo_alt'))}" width="{w}" height="{h}" loading="lazy"></figure></div></section>''' if C.get('photo') else ''
+    photo = f'''
+      <figure class="ph-photo"><img src="{asset(C.get('photo'))}" alt="{e(C.get('photo_alt'))}" width="{w}" height="{h}" fetchpriority="high"></figure>''' if C.get('photo') else ''
     who, how, ex, why, faq, talk = C['who'], C['how'], C['expect'], C['why'], C['faq'], C['talk']
     whyp = ''.join(f'\n      <p>{t(p)}</p>' for p in items(why.get('paragraphs')))
     return f'''
@@ -317,15 +321,18 @@ def canada():
   <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative;z-index:2">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{href('home')}">Home</a></li><li><a href="{href('services')}">Services</a></li><li aria-current="page">{t(C.get('breadcrumb'))}</li></ol></nav>
-    {f'<span class="tag small">{t(C.get("tag"))}</span>' if C.get('tag') else ''}
-    <h1 id="cm-t">{t(C.get('heading'))}</h1>
-    <p class="cm-lead">{t(C.get('lead'))}</p>
-    <div class="cm-intro">{intro}
+    <div class="ph-grid">
+      <div class="ph-text">
+        {f'<span class="tag small">{t(C.get("tag"))}</span>' if C.get('tag') else ''}
+        <h1 id="cm-t">{t(C.get('heading'))}</h1>
+        <p class="cm-lead">{t(C.get('lead'))}</p>
+        <div class="cm-intro">{intro}
+        </div>
+        <div class="btns">{cta}</div>
+      </div>{photo}
     </div>
-    <div class="btns">{cta}</div>
   </div>
 </section>
-{photo}
 <section class="light cm-sec" aria-labelledby="who-t">
   <div class="wrap two">
     <div><h2 class="sec-h" id="who-t">{t(who.get('heading'))}</h2><p class="muted">{t(who.get('intro'))}</p></div>
@@ -363,7 +370,6 @@ def canada():
     <h2 class="sec-h" id="tk-t">{t(talk.get('heading'))}</h2>
     <p>{t(talk.get('text'))}</p>
     <div class="btns">{cta}</div>
-    <p class="note dark-note">{t(SCOPE)}</p>
     <a class="back-link" href="{href('services')}"><span aria-hidden="true">&larr;</span> {t(talk.get('back_link'))}</a>
   </div>
 </section>

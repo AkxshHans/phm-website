@@ -24,7 +24,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--f);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--f);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
@@ -647,7 +647,7 @@ fieldset[aria-invalid="true"] .chip span{border-color:#A3352B}
 @media print{.hdr,.grain,.dots,.leak{display:none!important}.intake{background:#fff}.fcard{grid-column:1/-1}.intake .intro{position:static}}
 
 /* ================= v6: client revision guide ================= */
-:root{--sp:clamp(64px,7vw,112px)}
+:root{--sp:clamp(56px,5.5vw,88px)}
 html{scroll-padding-top:calc(var(--hdr,96px) + 16px)}
 /* header: constant sizes per screen, logo never distorted */
 .logo img{height:140px}.hdr.small .logo img{height:72px}
@@ -972,8 +972,7 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
   h1,.big{line-height:1.14!important}
   h2,h3,h4,.sec-h{line-height:1.2!important}
   p,li,summary,dd,blockquote{word-spacing:.04em}
-  /* the two dense blocks from the client's screenshots */
-  .hero-more p{font-size:19px!important;line-height:1.5!important;word-spacing:.05em;max-width:34ch;margin-inline:auto}
+  /* lede spacing */
   .lede p{line-height:1.55!important}
   .lede p:first-child{font-size:19px!important}
   .lede p+p{margin-top:18px!important}
@@ -985,19 +984,17 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
 @media (max-width:860px){
   body,body *{letter-spacing:.015em!important}
   h1,h2,h3,h4,.big,.sec-h,.hero h1 .w>span,.f-name,.mq-t{letter-spacing:.012em!important;word-spacing:.12em}
-  .lede p:first-child,.hero-more p,.intro .lead,.cm-lead,.diff,.why-pts li,summary{letter-spacing:.02em!important;word-spacing:.1em}
+  .lede p:first-child,.intro .lead,.cm-lead,.diff,.why-pts li,summary{letter-spacing:.02em!important;word-spacing:.1em}
   p,li,dd,blockquote{word-spacing:.08em}
   .label{letter-spacing:.08em!important}
   .ph b,.mq-static{letter-spacing:.1em!important}
   h1,.big{line-height:1.18!important}
   h2,h3,h4,.sec-h{line-height:1.24!important}
-  .lede p,.hero-more p,.intro .lead,.cm-lead,.hero-copy .body{line-height:1.62!important}
+  .lede p,.intro .lead,.cm-lead,.hero-copy .body{line-height:1.62!important}
 }
 
-/* Phone: tighter vertical spacing in "When progress stalls" and How We Work (text unchanged) */
+/* Phone: tighter vertical spacing in How We Work */
 @media (max-width:860px){
-  .hero-more{padding-top:44px!important;padding-bottom:44px!important}
-  .hero-more p{line-height:1.38!important}
   .approach{padding-top:48px!important;padding-bottom:48px!important}
   .approach h2.big{margin-top:0!important;margin-bottom:24px!important}
   .approach .cols3{row-gap:18px!important;gap:18px!important}
@@ -1006,3 +1003,14 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
   .approach .col p{margin-top:8px!important;line-height:1.3!important}
 }
 .tq-who{margin-left:.5em;font-size:.82em;font-weight:500;opacity:.75}
+
+/* Photo on the right of the About and Canadian Market Entry top sections */
+.ph-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,5vw,96px);align-items:center}
+.ph-photo{margin:0}
+.ph-photo img{display:block;width:100%;height:auto}
+.cm-head .ph-photo img{aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
+@media (max-width:1000px){
+  .ph-grid{grid-template-columns:1fr;gap:28px}
+  .ph-photo{max-width:560px}
+  .cm-head .ph-photo img{aspect-ratio:3/2}
+}

@@ -75,6 +75,8 @@ collections:
         fields:
           - { label: "Small label above the headline", name: label, widget: string }
           - { label: Headline, name: heading, widget: string }
+          - { label: "Photo on the right (landscape works best)", name: photo, widget: image, choose_url: false, required: false, hint: "Leave empty to use the photo of Yasmin and Kris together." }
+          - { label: "Photo description (for screen readers and Google)", name: photo_alt, widget: string, required: false }
           - { label: "Opening paragraph (shown in bold)", name: intro, widget: text }
           - label: More paragraphs
             name: paragraphs
@@ -139,9 +141,6 @@ collections:
               - { label: Outcomes, name: outcomes, widget: text }
               - { label: "Button text", name: button, widget: string }
               - { label: "Button opens the Canadian Market Entry page (only for that service)", name: opens_canada_page, widget: boolean, default: false, required: false }
-          - { label: "Hint under buttons that open the enquiry form", name: hint_enquiry, widget: string }
-          - { label: "Hint under the button that opens the Canadian Market Entry page", name: hint_page, widget: string }
-          - { label: "Scope note (also shown on the Canadian Market Entry page)", name: scope_note, widget: text }
           - label: Google search text
             name: seo
             widget: object
@@ -164,7 +163,7 @@ collections:
             widget: list
             field: { label: Paragraph, name: paragraph, widget: text }
           - { label: "Button text (opens the enquiry form)", name: button, widget: string }
-          - { label: "Wide photo", name: photo, widget: image, choose_url: false, required: false }
+          - { label: "Photo on the right of the top section", name: photo, widget: image, choose_url: false, required: false }
           - { label: "Photo description (for screen readers and Google)", name: photo_alt, widget: string, required: false }
           - label: Who We Help
             name: who
