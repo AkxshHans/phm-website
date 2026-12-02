@@ -237,7 +237,7 @@ def about():
     principles = ' <span aria-hidden="true">&bull;</span> '.join(t(p) for p in items(ABOUT.get('principles')))
     diff = f'\n      <p class="diff">{principles}</p>' if principles else ''
     pts = ''.join(f'<li>{t(p)}</li>' for p in items(why.get('points')))
-    ph = ABOUT.get('photo') or '/assets/yasmin-kris-together.jpg'
+    ph = ABOUT.get('photo') or 'yasmin-kris-together.jpg'
     ab_photo = ''
     if ph:
         pw, phh = img_size(ph, (1403, 1121))
