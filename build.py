@@ -212,13 +212,16 @@ def home():
 
 {ticker()}
 <section class="contact" id="get-started" data-theme="dark" aria-labelledby="ct-t">
-  <div class="wrap">
-    <h2 class="sec-h" id="ct-t">{t(c.get('heading'))}</h2>
-    <div class="copy">
-      <p>{t(c.get('text'))}</p>
-      {blk(href('contact'), c.get('button'), 'gold', ' data-consult')}
-      <p class="mail">{t(c.get('email_line'))} <a href="mailto:{e(EMAIL)}">{t(EMAIL)}</a></p>
+  <div class="wrap contact-grid">
+    <div class="contact-text">
+      <h2 class="sec-h" id="ct-t">{t(c.get('heading'))}</h2>
+      <div class="copy">
+        <p>{t(c.get('text'))}</p>
+        {blk(href('contact'), c.get('button'), 'gold', ' data-consult')}
+        <p class="mail">{t(c.get('email_line'))} <a href="mailto:{e(EMAIL)}">{t(EMAIL)}</a></p>
+      </div>
     </div>
+    <figure class="contact-photo"><img src="{PFX}assets/yasmin-kris-sitting.jpg" alt="Yasmin Singh and Kris Wanner collaborating" width="1456" height="816" loading="lazy"></figure>
   </div>
 </section>
 '''

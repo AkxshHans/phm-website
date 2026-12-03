@@ -187,6 +187,10 @@ section{position:relative}
 
 /* contact invitation */
 .contact{padding:clamp(110px,10vw,170px) 0 0;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center}
+.contact-photo{margin:0;border-radius:12px;overflow:hidden}
+.contact-photo img{display:block;width:100%;height:auto;object-fit:cover}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}.contact-photo{max-width:100%;order:2}}
 .contact .faq-h{margin-top:0}
 .contact .copy{grid-column:5/span 6;display:grid;gap:30px;justify-items:start}
 .contact .copy p{font-size:clamp(20px,1.6vw,28px);line-height:1.25;color:var(--mist)}
