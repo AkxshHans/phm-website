@@ -599,7 +599,8 @@ fieldset[aria-invalid="true"] .chip span{border-color:#A3352B}
 
 .c-photo{margin:44px 0 0;max-width:420px;overflow:hidden}
 .c-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-@media (max-width:1100px){.c-photo{display:none}}
+@media (max-width:1100px){.c-photo{max-width:100%;margin:30px 0 0}}
+@media (max-width:600px){.c-photo img{aspect-ratio:3/2}}
 
 
 /* Back sits after the menu links so it never overlaps the large logo */
