@@ -43,7 +43,7 @@ if (!/(^|\.)phmconsulting\.ca$/.test(location.hostname)) { var m = document.crea
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--f);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--f);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
@@ -206,6 +206,10 @@ section{position:relative}
 
 /* contact invitation */
 .contact{padding:clamp(110px,10vw,170px) 0 0;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center}
+.contact-photo{margin:0;border-radius:12px;overflow:hidden}
+.contact-photo img{display:block;width:100%;height:auto;object-fit:cover}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}.contact-photo{max-width:100%;order:2}}
 .contact .faq-h{margin-top:0}
 .contact .copy{grid-column:5/span 6;display:grid;gap:30px;justify-items:start}
 .contact .copy p{font-size:clamp(20px,1.6vw,28px);line-height:1.25;color:var(--mist)}
@@ -613,8 +617,8 @@ fieldset[aria-invalid="true"] .chip span{border-color:#A3352B}
 
 
 .c-photo{margin:44px 0 0;max-width:420px;overflow:hidden}
-.c-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-@media (max-width:1100px){.c-photo{display:none}}
+.c-photo img{width:100%;height:auto;display:block;aspect-ratio:auto;object-fit:contain}
+@media (max-width:1100px){.c-photo{max-width:100%;margin:30px 0 0}}
 
 
 /* Back sits after the menu links so it never overlaps the large logo */
@@ -666,7 +670,7 @@ fieldset[aria-invalid="true"] .chip span{border-color:#A3352B}
 @media print{.hdr,.grain,.dots,.leak{display:none!important}.intake{background:#fff}.fcard{grid-column:1/-1}.intake .intro{position:static}}
 
 /* ================= v6: client revision guide ================= */
-:root{--sp:clamp(64px,7vw,112px)}
+:root{--sp:clamp(56px,5.5vw,88px)}
 html{scroll-padding-top:calc(var(--hdr,96px) + 16px)}
 /* header: constant sizes per screen, logo never distorted */
 .logo img{height:140px}.hdr.small .logo img{height:72px}
@@ -991,8 +995,7 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
   h1,.big{line-height:1.14!important}
   h2,h3,h4,.sec-h{line-height:1.2!important}
   p,li,summary,dd,blockquote{word-spacing:.04em}
-  /* the two dense blocks from the client's screenshots */
-  .hero-more p{font-size:19px!important;line-height:1.5!important;word-spacing:.05em;max-width:34ch;margin-inline:auto}
+  /* lede spacing */
   .lede p{line-height:1.55!important}
   .lede p:first-child{font-size:19px!important}
   .lede p+p{margin-top:18px!important}
@@ -1004,25 +1007,35 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
 @media (max-width:860px){
   body,body *{letter-spacing:.015em!important}
   h1,h2,h3,h4,.big,.sec-h,.hero h1 .w>span,.f-name,.mq-t{letter-spacing:.012em!important;word-spacing:.12em}
-  .lede p:first-child,.hero-more p,.intro .lead,.cm-lead,.diff,.why-pts li,summary{letter-spacing:.02em!important;word-spacing:.1em}
+  .lede p:first-child,.intro .lead,.cm-lead,.diff,.why-pts li,summary{letter-spacing:.02em!important;word-spacing:.1em}
   p,li,dd,blockquote{word-spacing:.08em}
   .label{letter-spacing:.08em!important}
   .ph b,.mq-static{letter-spacing:.1em!important}
   h1,.big{line-height:1.18!important}
   h2,h3,h4,.sec-h{line-height:1.24!important}
-  .lede p,.hero-more p,.intro .lead,.cm-lead,.hero-copy .body{line-height:1.62!important}
+  .lede p,.intro .lead,.cm-lead,.hero-copy .body{line-height:1.62!important}
 }
 
-/* Phone: tighter vertical spacing in "When progress stalls" and How We Work (text unchanged) */
+/* Phone: tighter vertical spacing in How We Work */
 @media (max-width:860px){
-  .hero-more{padding-top:44px!important;padding-bottom:44px!important}
-  .hero-more p{line-height:1.38!important}
   .approach{padding-top:48px!important;padding-bottom:48px!important}
   .approach h2.big{margin-top:0!important;margin-bottom:24px!important}
   .approach .cols3{row-gap:18px!important;gap:18px!important}
   .approach .col{padding-top:18px!important}
   .approach .col .idx{margin-bottom:8px!important}
   .approach .col p{margin-top:8px!important;line-height:1.3!important}
+}
+.tq-who{margin-left:.5em;font-size:.82em;font-weight:500;opacity:.75}
+
+/* Photo on the right of the About and Canadian Market Entry top sections */
+.ph-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,5vw,96px);align-items:center}
+.ph-photo{margin:0}
+.ph-photo img{display:block;width:100%;height:auto}
+.cm-head .ph-photo img{aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
+@media (max-width:1000px){
+  .ph-grid{grid-template-columns:1fr;gap:28px}
+  .ph-photo{max-width:560px}
+  .cm-head .ph-photo img{aspect-ratio:3/2}
 }
 
 </style>
@@ -1055,66 +1068,49 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
 </section>
 <section class="light svc-rows" aria-label="Service details">
   <div class="wrap"><article class="row svc-row g12 nomedia" id="organizational-performance" aria-labelledby="organizational-performance-t">
-      
       <div class="meta">
         <span class="idx">01</span>
         
         <h2 id="organizational-performance-t">Organizational Performance</h2>
         <p class="desc">Understand what slows your organization down and where improvement will make the biggest difference. We review how strategy, people and processes work together.</p>
         <p class="get"><span class="label">Possible outcomes:</span> organizational diagnostic, clear priorities and a 90-day improvement roadmap.</p>
-        
         <div class="act"><a class="blk sm" href="contact.html" data-service="Organizational Performance">Explore the assessment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-        <p class="btn-hint">Opens our enquiry form with this service selected</p>
       </div>
     </article><article class="row svc-row g12 nomedia" id="strategy-to-execution" aria-labelledby="strategy-to-execution-t">
-      
       <div class="meta">
         <span class="idx">02</span>
         
         <h2 id="strategy-to-execution-t">Strategy to Execution</h2>
         <p class="desc">A plan only works when people can put it into action. We help teams agree on priorities, responsibilities, milestones and ways to measure progress.</p>
         <p class="get"><span class="label">Possible outcomes:</span> execution plan, clearer accountability and progress tracking.</p>
-        
         <div class="act"><a class="blk sm" href="contact.html" data-service="Strategy to Execution">Turn plans into action <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-        <p class="btn-hint">Opens our enquiry form with this service selected</p>
       </div>
-    </article><section class="quote-one" data-quotes="services" aria-label="Client feedback" hidden>
-  <div class="wrap"><figure class="qfig"><blockquote class="qtext"></blockquote><figcaption class="qcap"></figcaption></figure></div>
-</section><article class="row svc-row g12 nomedia" id="leadership-effectiveness" aria-labelledby="leadership-effectiveness-t">
-      
+    </article><article class="row svc-row g12 nomedia" id="leadership-effectiveness" aria-labelledby="leadership-effectiveness-t">
       <div class="meta">
         <span class="idx">03</span>
         
         <h2 id="leadership-effectiveness-t">Leadership Effectiveness</h2>
         <p class="desc">Strong leadership brings clarity and confidence. We help leaders make clear decisions, define roles and support teams to work effectively.</p>
         <p class="get"><span class="label">Possible outcomes:</span> leadership assessment, clearer decision-making and practical improvements.</p>
-        
         <div class="act"><a class="blk sm" href="contact.html" data-service="Leadership Effectiveness">Strengthen your leadership <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-        <p class="btn-hint">Opens our enquiry form with this service selected</p>
       </div>
     </article><article class="row svc-row g12 nomedia" id="culture-and-employee-engagement" aria-labelledby="culture-and-employee-engagement-t">
-      
       <div class="meta">
         <span class="idx">04</span>
         
         <h2 id="culture-and-employee-engagement-t">Culture and Employee Engagement</h2>
         <p class="desc">People do their best work when they feel heard, supported and accountable. We help organizations understand what is affecting teamwork, communication and employee engagement, then identify practical ways to improve.</p>
         <p class="get"><span class="label">Possible outcomes:</span> employee insights, focused improvements and an engagement action plan.</p>
-        
         <div class="act"><a class="blk sm" href="contact.html" data-service="Culture and Employee Engagement">Build a stronger team <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-        <p class="btn-hint">Opens our enquiry form with this service selected</p>
       </div>
     </article><article class="row svc-row g12 nomedia" id="canadian-market-entry-and-business-setup" aria-labelledby="canadian-market-entry-and-business-setup-t">
-      
       <div class="meta">
         <span class="idx">05</span>
         <span class="tag small">International Business Advisory</span>
         <h2 id="canadian-market-entry-and-business-setup-t">Canadian Market Entry and Business Setup</h2>
         <p class="desc">Looking to start or grow your business in Canada? We help international businesses understand what they need to do, plan their next steps and prepare to operate in Canada.</p>
         <p class="get"><span class="label">How we help:</span> business setup planning, understanding regulatory requirements, finding local support and creating an action plan.</p>
-        <p class="note">PHM Consulting provides business planning, management consulting and operational support. We do not provide legal, immigration, tax or other regulated professional advice. Where needed, we recommend working with qualified professionals.</p>
         <div class="act"><a class="blk sm" href="services/canadian-market-entry/index.html">Explore doing business in Canada <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-        <p class="btn-hint">Opens the Canadian Market Entry page</p>
       </div>
     </article></div>
 </section>
@@ -1143,7 +1139,6 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
   </div>
 </footer>
 <script>
-window.PHM_QUOTES = [];
 
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1163,45 +1158,6 @@ window.PHM_QUOTES = [];
 
   /* Current year in the footer */
   document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent = String(new Date().getFullYear()); });
-
-  /* Client feedback: one quote per block; homepage shows a manual carousel. Editable in /admin (data/quotes.json). */
-  function renderQuotes(all){
-    document.querySelectorAll('[data-quotes]').forEach(function(box){
-      var loc = box.getAttribute('data-quotes');
-      var list = (all || []).filter(function(q){ return q.location === loc && q.status === 'published' && q.quote && String(q.quote).trim(); })
-        .sort(function(a, b){ return (a.order || 0) - (b.order || 0); });
-      var section = box.closest('section') || box;
-      section.hidden = !list.length;
-      if (!list.length) return;
-      var tag = box.querySelector('[data-sample-tag]'); if (tag) tag.hidden = !list.some(function(q){ return q.sample; });
-      function cap(q){ return [q.name, [q.role, q.organization].filter(Boolean).join(', ')].filter(Boolean).join(' — '); }
-      var slides = box.querySelector('.qslides');
-      if (!slides){
-        var q = list[0];
-        box.querySelector('.qtext').textContent = '“' + String(q.quote).slice(0, 600) + '”';
-        box.querySelector('.qcap').textContent = cap(q);
-        return;
-      }
-      var i = 0, count = box.querySelector('[data-count]');
-      function show(n){
-        i = (n + list.length) % list.length; var q = list[i];
-        slides.innerHTML = '';
-        var f = document.createElement('figure'); f.className = 'qslide';
-        var b = document.createElement('blockquote'); b.className = 'qtext'; b.textContent = '“' + String(q.quote).slice(0, 600) + '”';
-        var c = document.createElement('figcaption'); c.className = 'qcap'; c.textContent = cap(q);
-        f.appendChild(b); f.appendChild(c); slides.appendChild(f);
-        count.textContent = (i + 1) + ' / ' + list.length;
-      }
-      box.querySelector('[data-prev]').onclick = function(){ show(i - 1); };
-      box.querySelector('[data-next]').onclick = function(){ show(i + 1); };
-      box.onkeydown = function(e){ if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
-      box.querySelector('[data-prev]').hidden = box.querySelector('[data-next]').hidden = list.length < 2;
-      show(0);
-    });
-  }
-  renderQuotes(window.PHM_QUOTES);
-  if (window.fetch && location.protocol !== 'file:') fetch('data/quotes.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){ if (j && Array.isArray(j.quotes)) renderQuotes(j.quotes); }).catch(function(){});
 
   /* Footer wordmark letters */
   document.querySelectorAll('.ftr .wordmark').forEach(function(el){
