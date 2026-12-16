@@ -17,6 +17,15 @@
       "opens_canada_page": false
     },
     {
+      "name": "Grant Writing, Policy and Business Case Development",
+      "tag": "",
+      "description": "Turning good ideas into funded initiatives requires a compelling case. We help organizations identify funding opportunities, develop evidence-based business cases and create policies that support informed decisions and sustainable growth.",
+      "outcomes_label": "Possible outcomes:",
+      "outcomes": "municipal, provincial and federal grant applications, investment-ready business cases, funding opportunity assessments and practical policy frameworks.",
+      "button": "Build your case for funding",
+      "opens_canada_page": false
+    },
+    {
       "name": "Strategy to Execution",
       "tag": "",
       "description": "A plan only works when people can put it into action. We help teams agree on priorities, responsibilities, milestones and ways to measure progress.",
