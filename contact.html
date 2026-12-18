@@ -1432,9 +1432,9 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
 <script>
 
 (function(){
-  /* Same-origin endpoint: the server sends each enquiry to phmconsulting.advisory@gmail.com.
-     No mailbox credentials ever live in this page. */
-  var ENDPOINT = '/api/client-intake', TIMEOUT_MS = 20000;
+  /* Web3Forms emails each enquiry to phmconsulting.advisory@gmail.com.
+     The access key is public by design: it only points to that email address. */
+  var ENDPOINT = 'https://api.web3forms.com/submit', ACCESS_KEY = 'e91e1cc3-112c-4424-80cf-f26b50c29fac', TIMEOUT_MS = 20000;
   var form = document.getElementById('enquiry-form'), btn = document.getElementById('send-btn'), lbl = btn.querySelector('.lbl');
   var status = document.getElementById('form-status'), sum = document.getElementById('errsum');
   var amt = form.elements.budgetAmount, opts = [].slice.call(form.querySelectorAll('input[name="budgetOption"]'));
@@ -1490,20 +1490,27 @@ span.gold,.hero h1 .gold .w>span,.a-big .n,.rm-nums b{padding-right:.12em;margin
     }
     sum.hidden = true;
     var opt = opts.filter(function(x){ return x.checked; })[0];
+    var svcVal = form.querySelector('input[name="service"]:checked').value, orgVal = form.elements.organization.value.trim();
+    var amtVal = amt.value.trim();
     var data = {
-      schemaVersion: '2.0', submittedAt: new Date().toISOString(), elapsedMs: Date.now() - started,
-      name: form.elements.name.value.trim(), organization: form.elements.organization.value.trim(),
-      email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(),
-      service: form.querySelector('input[name="service"]:checked').value,
+      access_key: ACCESS_KEY,
+      subject: 'New PHM enquiry - ' + svcVal + (orgVal ? ' - ' + orgVal : ''),
+      from_name: 'PHM Website',
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      organization: orgVal,
+      service: svcVal,
       challenge: form.elements.challenge.value.trim(),
-      budgetAmount: amt.value.trim(), budgetOption: opt ? opt.value : '',
-      websiteConfirm: form.elements.websiteConfirm.value
+      budget: amtVal ? 'CAD $' + amtVal.replace(/^\$\s?/, '') : (opt ? opt.value : 'Not provided')
     };
+    /* Spam trap: the hidden field is only ever filled in by bots. Pretend it worked and send nothing. */
+    var trap = form.elements.websiteConfirm.value;
     busy = true; btn.disabled = true; lbl.textContent = 'Sending…'; say('busy', 'Sending your enquiry…');
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
-    fetch(ENDPOINT, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
-      .then(function(res){ return res.json().catch(function(){ return null; }).then(function(j){ if (res.ok && j && j.ok === true) return true; throw new Error('not accepted'); }); })
+    (trap ? Promise.resolve(true) : fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+      .then(function(res){ return res.json().catch(function(){ return null; }).then(function(j){ if (res.ok && j && j.success === true) return true; throw new Error('not accepted'); }); }))
       .then(function(){
         done = true; busy = false; form.reset(); dimAmount(false); lbl.textContent = 'Sent';
         say('ok', 'Thanks for reaching out! We’ve received your enquiry and will be in touch soon.');
